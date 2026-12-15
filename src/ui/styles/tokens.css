@@ -1,0 +1,129 @@
+/*
+ * StepWise tokens. Three themes, three text sizes, two modes.
+ * Contrast targets: body text >= 7:1 (AAA) in light/contrast, UI >= 4.5:1, focus ring >= 3:1.
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --paper: #fbf8f3;          /* warm off-white page */
+  --surface: #ffffff;        /* cards, panels */
+  --surface-2: #f3eee6;      /* linen: wells, inputs, sidebar */
+  --surface-3: #e9e1d4;
+  --ink: #1f2430;            /* 15.2:1 on paper */
+  --ink-soft: #4a5060;       /* 7.9:1 on paper */
+  --line: #ddd4c6;
+  --line-strong: #8f8778;    /* 3.4:1, for control borders */
+  --primary: #17625b;        /* deep teal: white on it is 7.2:1 */
+  --primary-hover: #0f4f49;
+  --on-primary: #ffffff;
+  --accent: #1f7a72;         /* calm teal for large marks and icons */
+  --accent-wash: #e2efec;
+  --success: #24613a;
+  --success-wash: #e3f1e6;
+  --progress: #8a5300;       /* in progress: warm amber, text 7:1 */
+  --progress-wash: #fbefd9;
+  --caution: #6b4200;        /* safety notes */
+  --caution-wash: #fdf0d5;
+  --caution-line: #d99a2b;
+  --danger: #a1302a;
+  --danger-wash: #fbe7e4;
+  --sun: #f4c95d;
+  --focus: #0b5cad;
+  --focus-halo: #ffffff;
+  --shadow-1: 0 1px 2px rgb(60 45 25 / 8%), 0 2px 8px rgb(60 45 25 / 6%);
+  --shadow-2: 0 2px 4px rgb(60 45 25 / 8%), 0 12px 32px rgb(60 45 25 / 10%);
+  --photo-bg: #efe7da;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #12161c;
+  --surface: #1a2028;
+  --surface-2: #222a34;
+  --surface-3: #2c3541;
+  --ink: #f1eee8;
+  --ink-soft: #bdc4cd;
+  --line: #303a47;
+  --line-strong: #6d7886;
+  --primary: #74d3c5;
+  --primary-hover: #93e0d4;
+  --on-primary: #0a2420;
+  --accent: #74d3c5;
+  --accent-wash: #1b3331;
+  --success: #8fd6a3;
+  --success-wash: #1b3324;
+  --progress: #f2c27a;
+  --progress-wash: #3a2c16;
+  --caution: #f5cf8a;
+  --caution-wash: #3a2d14;
+  --caution-line: #c48a2a;
+  --danger: #f4a59c;
+  --danger-wash: #3d1f1c;
+  --sun: #f4c95d;
+  --focus: #ffd257;
+  --focus-halo: #12161c;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-2: 0 12px 32px rgb(0 0 0 / 45%);
+  --photo-bg: #262e38;
+}
+
+[data-theme='contrast'] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #f0f0f0;
+  --ink: #000000;
+  --ink-soft: #000000;
+  --line: #000000;
+  --line-strong: #000000;
+  --primary: #00332f;
+  --primary-hover: #000000;
+  --on-primary: #ffffff;
+  --accent: #00332f;
+  --accent-wash: #ffffff;
+  --success: #003d14;
+  --success-wash: #ffffff;
+  --progress: #4d2c00;
+  --progress-wash: #ffffff;
+  --caution: #3d2400;
+  --caution-wash: #fff6cc;
+  --caution-line: #000000;
+  --danger: #7a0000;
+  --danger-wash: #ffffff;
+  --sun: #ffd200;
+  --focus: #000000;
+  --focus-halo: #ffd200;
+  --shadow-1: none;
+  --shadow-2: none;
+  --photo-bg: #ffffff;
+  --border-w: 3px;
+}
+
+:root {
+  --font: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --border-w: 1.5px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+  /* 8px grid */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s10: 80px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+  --target: 44px;
+}
+
+/* User mode ("Today"): bigger type, 64px targets. */
+[data-mode='user'] { --target: 64px; font-size: 20px; }
+[data-mode='user'][data-text='XL'] { font-size: 24px; }
+[data-mode='user'][data-text='XXL'] { font-size: 28px; }
+[data-mode='studio'] { font-size: 16px; }
+
+/* Reduced motion: from the OS, or from the client's own setting. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; }
+}
+[data-motion='reduce'] { --t-fast: 0ms; --t-med: 0ms; }

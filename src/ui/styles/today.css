@@ -1,0 +1,89 @@
+/* ===== Today (user mode) ===== */
+.today-shell { max-width: 1080px; margin: 0 auto; padding: var(--s3) clamp(var(--s2), 4vw, var(--s6)) var(--s10); }
+.today-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); margin-bottom: var(--s5); }
+.today-top .brand { font-size: 1.1em; }
+.today-studio-link { color: var(--ink-soft); font-weight: 600; white-space: nowrap; min-height: 44px; }
+
+.today-hero { display: grid; gap: var(--s1); margin-bottom: var(--s5); }
+.today-greeting { font-size: clamp(2.1em, 1.4em + 2.6vw, 3em); font-weight: 750; letter-spacing: -0.02em; }
+.today-date { display: flex; align-items: center; gap: 0.5em; font-size: 1.2em; color: var(--ink-soft); }
+.today-date svg { width: 1.3em; height: 1.3em; color: var(--accent); flex: none; }
+.today-summary { font-size: 1.05em; color: var(--ink-soft); }
+
+.today-section-title { font-size: 1.3em; font-weight: 750; margin-bottom: var(--s3); }
+
+/* Reminder banner */
+.eminder {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s2) var(--s3); align-items: center;
+  padding: var(--s3); margin-bottom: var(--s5);
+  border-radius: var(--r-lg); background: var(--progress-wash); border: 2px solid var(--caution-line);
+}
+.eminder-icon { width: 2.2em; height: 2.2em; color: var(--progress); }
+.eminder h2 { font-size: 1.3em; }
+.eminder p { color: var(--ink-soft); }
+.eminder-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+/* The day path: a vertical line of stepping stones, each stop a time and an activity. */
+.day-path { display: grid; gap: var(--s3); }
+.day-stop { position: relative; display: grid; grid-template-columns: 6.2em 2.4em 1fr; align-items: center; }
+.day-stop::before {
+  content: ''; position: absolute; left: calc(6.2em + 1.2em - 2px); top: calc(-1 * var(--s3)); bottom: calc(-1 * var(--s3));
+  width: 4px; background: repeating-linear-gradient(var(--line) 0 10px, transparent 10px 18px);
+}
+.day-stop:first-child::before { top: 50%; }
+.day-stop:last-child::before { bottom: 50%; }
+.day-stop:only-child::before { display: none; }
+.day-time { font-size: 1.15em; font-weight: 700; text-align: right; padding-right: var(--s2); }
+.day-node { position: relative; z-index: 1; justify-self: center; width: 1.6em; height: 1.2em; border-radius: 50%; background: var(--surface); border: 3px solid var(--line-strong); }
+.day-stop-done .day-node { background: var(--success); border-color: var(--success); }
+.day-stop-progress .day-node { background: var(--sun); border-color: var(--progress); }
+
+.day-card {
+  display: grid; grid-template-columns: minmax(150px, 36%) 1fr; gap: var(--s3); align-items: center;
+  padding: var(--s2); border-radius: var(--r-xl); text-decoration: none; color: inherit;
+  background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow-1);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  min-height: 160px;
+}
+.day-card:hover { border-color: var(--primary); box-shadow: var(--shadow-2); }
+.day-card:active { transform: scale(0.995); }
+.day-card:focus-visible { border-radius: var(--r-xl); }
+.day-card.is-next { border-color: var(--primary); border-width: 3px; }
+.day-card-done { background: color-mix(in srgb, var(--surface) 70%, var(--paper)); }
+.day-card-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); background: var(--photo-bg); }
+.day-card-done .day-card-photo { opacity: 0.75; }
+.day-card-body { display: grid; gap: var(--s1); align-content: center; padding-right: var(--s1); }
+.day-card-title { font-size: 1.45em; font-weight: 750; }
+.day-card-meta { display: flex; align-items: center; gap: 0.4em; color: var(--ink-soft); font-size: 0.95em; }
+.day-card-meta svg { width: 1.1em; height: 1.1em; flex: none; }
+.day-card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s1) var(--s2); margin-top: var(--s1); }
+.day-card-go {
+  display: inline-flex; align-items: center; gap: 0.4em; min-height: var(--target); padding: 0 1.1em;
+  border-radius: var(--r-md); font-weight: 700; background: var(--primary); color: var(--on-primary);
+}
+.day-card-done .day-card-go { background: transparent; color: var(--primary); border: 2px solid currentColor; }
+.day-card-go svg { width: 1.1em; height: 1.1em; }
+.next-chip { justify-self: start; display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.85em; font-weight: 750; color: var(--primary); }
+.next-chip::before { content: ''; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+
+.media-placeholder { display: grid; place-items: center; background: var(--photo-bg); color: var(--ink-soft); aspect-ratio: 4 / 3; border-radius: var(--r-lg); }
+.media-placeholder svg { width: 36%; max-width: 64px; height: auto; opacity: 0.6; }
+
+.today-other { margin-top: var(--s6); }
+.other-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: var(--s3); }
+
+@media (max-width: 720px) {
+  .day-stop { grid-template-columns: 2em 1fr; grid-template-areas: 'node time' 'line card'; row-gap: var(--s1); }
+  .day-stop::before { left: calc(1em - 2px); }
+  .day-node { grid-area: node; }
+  .day-time { grid-area: time; text-align: left; padding: 0; }
+  .day-card { grid-area: card; grid-template-columns: 1fr; }
+  .day-card-photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 480px) {
+  .today-shell { padding-inline: var(--s2); }
+  .day-stop { grid-template-columns: 1.4em 1fr; }
+  .day-stop::before { left: calc(0.7em - 2px); }
+  .day-node { width: 1.1em; height: 0.85em; }
+  .day-card { padding: 12px; gap: var(--s2); }
+}

@@ -1,0 +1,20 @@
+.about { max-width: 960px; margin: 0 auto; padding: var(--s3) var(--s3) var(--s10); }
+.about-main { display: grid; gap: var(--s4); }
+.about-intro { display: grid; gap: var(--s2); padding-top: var(--s3); }
+.about-intro h1 { font-size: 2.5rem; font-weight: 800; }
+.about-intro > p { font-size: 1.15rem; max-width: 62ch; color: var(--ink-soft); }
+.about-mark { width: 56px; height: 56px; }
+.about-personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s2); margin: var(--s2) 0 0; }
+.about-personas div { padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--surface-2); }
+.about-personas dt { font-weight: 750; }
+.about-personas dd { margin: 4px 0 0; color: var(--ink-soft); }
+.about-h2 { font-size: 1.6rem; font-weight: 800; margin-top: var(--s3); }
+.stories { display: grid; gap: var(--s2); }
+.story { padding: var(--s3); display: grid; gap: var(--s2); }
+.story-id { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); align-items: center; color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
+.story-tag { background: var(--primary); color: var(--on-primary); padding: 2px 10px; border-radius: var(--r-pill); font-weight: 750; }
+.story-where { margin-left: auto; }
+.story-text { font-size: 1.15rem; font-weight: 600; max-width: 70ch; }
+.criteria { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--ink-soft); }
+.criteria b { color: var(--ink); }
+.about-keys { display: grid; gap: var(--s1); padding-left: 1.2em; max-width: 70ch; }
